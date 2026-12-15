@@ -158,7 +158,8 @@ local homing_stats = { _('Kinetic'),  35,  5,   30 / 1000, 200 / 1000, 10, 27.0,
 local nuke_stats   = { _('Kinetic'), 160, 30, 1000 / 1000, 200 / 1000, 10, 27.0,  500 / 1000 }
 local emp_stats    = { _('EMP'),     160, 30, 1000 / 1000, 200 / 1000, 10, 27.0,  500 / 1000 }
 local hvli_stats   = { _('Kinetic'),  10, 10,   20 / 1000, 500 / 1000,  0, 13.5,    0 }
-local mine_stats   = { _('Kinetic'), 160, 30, 1000 / 1000, 100 / 1000,  0, 10.0, 1000 / 1000 }
+-- For medium size: damage type, damage at center, damage at edge, blast radius, launch speed, turn rate, arming delay, trigger distance
+local mine_stats   = { _('Kinetic'), 160, 30, 1000 / 1000, 100 / 1000,  0, 10.0, 600 / 1000 }
 -- Mine speed is upon ejection, lifetime is duration from launch to activation, homing range is detection radius
 
 local function populateMissileStats(__item, __keys, __stats)
@@ -230,7 +231,7 @@ item:addKeyValue(_('Sizes'), _('Small (S) / Medium (M) / Large (L)'))
 populateMissileStats(item, missile_stat_keys, hvli_stats)
 item:setLongDescription(_([[A high-velocity lead impactor (HVLI) fires a simple slug of lead at a high velocity. This weapon is usually found in simpler ships since it does not require guidance computers. This also means its projectiles fly in a straight line from its tube and can't pursue a target.
 
-Each shot from an HVLI fires a burst of 5 projectiles, which increases the chance to hit but requires precision aiming to be effective. It reaches its full damage potential at a range of 2u.]]))
+Each shot from an HVLI fires a burst of 5 projectiles, which increases the chance to hit but requires precision aiming to be effective. It reaches its full damage potential at a range of 1u.]]))
 
 local function angleDifference(angle_a, angle_b)
     local ret = (angle_b or 0) - (angle_a or 0)
@@ -240,7 +241,7 @@ local function angleDifference(angle_a, angle_b)
 end
 
 local function directionLabel(direction)
-	name = "?"
+	local name = "?"
     if math.abs(angleDifference(0.0, direction)) <= 45 then name = _("database direction", "Front") end
     if math.abs(angleDifference(90.0, direction)) < 45 then name = _("database direction", "Right") end
     if math.abs(angleDifference(-90.0, direction)) < 45 then name = _("database direction", "Left") end
@@ -316,7 +317,7 @@ function __fillDefaultDatabaseData()
 
     table.sort(class_list)
 	table.sort(template_names)
-    class_database_entries = {}
+    local class_database_entries = {}
 
     -- Populate each ship hull class with members
 	for idx, class_name in pairs(class_list) do
@@ -325,7 +326,7 @@ function __fillDefaultDatabaseData()
 
     -- Populate each ship's entry
 	for idx, name in ipairs(template_names) do
-		ship_template = __ship_templates[name]
+		local ship_template = __ship_templates[name]
         if not ship_template.__hidden then
 			local class_name = _("No class")
 			local subclass_name = _("No sub-class")
