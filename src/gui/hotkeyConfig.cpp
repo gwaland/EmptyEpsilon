@@ -10,6 +10,7 @@ Keys::CinematicKeys::CinematicKeys() :
     toggle_ui("CINEMATIC_TOGGLE_UI", "H"),
     toggle_callsigns("CINEMATIC_TOGGLE_CALLSIGNS", "G"),
     lock_camera("CINEMATIC_LOCK_CAMERA", "L"),
+    lock_camera_on_target("CINEMATIC_LOCK_CAMERA_ON_TARGET", "T"),
     cycle_camera("CINEMATIC_CYCLE_CAMERA", "C"),
     previous_player_ship("CINEMATIC_PREVIOUS_PLAYER_SHIP", "J"),
     next_player_ship("CINEMATIC_NEXT_PLAYER_SHIP", "K"),
@@ -31,6 +32,7 @@ void Keys::CinematicKeys::init()
     toggle_ui.setLabel(localized_category, tr("hotkey_Cinematic", "Toggle UI"));
     toggle_callsigns.setLabel(localized_category, tr("hotkey_Cinematic", "Toggle callsigns"));
     lock_camera.setLabel(localized_category, tr("hotkey_Cinematic", "Camera lock"));
+    lock_camera_on_target.setLabel(localized_category, tr("hotkey_Cinematic", "Camera lock on target"));
     cycle_camera.setLabel(localized_category, tr("hotkey_Cinematic", "Camera cycle"));
     previous_player_ship.setLabel(localized_category, tr("hotkey_Cinematic", "Cycle previous player ship"));
     next_player_ship.setLabel(localized_category, tr("hotkey_Cinematic", "Cycle next player ship"));
@@ -258,6 +260,13 @@ Keys::Keys() :
     science_prev_target("SCIENCE_TARGET_PREV"),
     science_enemy_next_target("SCIENCE_TARGET_NEXT_ENEMY"),
     science_enemy_prev_target("SCIENCE_TARGET_PREV_ENEMY"),
+    science_open_radar("SCIENCE_OPEN_RADAR"),
+    science_open_database("SCIENCE_OPEN_DATABASE"),
+    science_open_database_target("SCIENCE_OPEN_DATABASE_TARGET"),
+    science_sidebar_prev("SCIENCE_SIDEBAR_PREV"),
+    science_sidebar_next("SCIENCE_SIDEBAR_NEXT"),
+    science_sidebar_pager_prev("SCIENCE_SIDEBAR_PAGER_PREV"),
+    science_sidebar_pager_next("SCIENCE_SIDEBAR_PAGER_NEXT"),
     science_scan_param_increase{{
         {"SCIENCE_SCAN_PARAM_INCREASE_1"},
         {"SCIENCE_SCAN_PARAM_INCREASE_2"},
@@ -340,6 +349,14 @@ Keys::Keys() :
     relay_alert_level_none("RELAY_ALERT_NONE"),
     relay_alert_level_yellow("RELAY_ALERT_YELLOW"),
     relay_alert_level_red("RELAY_ALERT_RED"),
+    relay_open_comms("RELAY_OPEN_COMMS", "M"),
+    relay_start_hacking("RELAY_START_HACKING", "H"),
+    relay_link_to_science("RELAY_LINK_TO_SCIENCE", "K"),
+    relay_toggle_waypoint("RELAY_TOGGLE_WAYPOINT", "W"),
+    relay_delete_waypoint("RELAY_DELETE_WAYPOINT", "Delete"),
+    relay_launch_probe("RELAY_LAUNCH_PROBE", "L"),
+    relay_center_on_ship("RELAY_CENTER_ON_SHIP", "F"),
+    relay_toggle_ships_log("RELAY_TOGGLE_SHIPS_LOG", "V"),
     relay_next_target("RELAY_TARGET_NEXT"),
     relay_prev_target("RELAY_TARGET_PREV"),
     relay_enemy_next_target("RELAY_TARGET_NEXT_ENEMY"),
@@ -486,6 +503,13 @@ void Keys::init()
     science_prev_target.setLabel(tr("hotkey_menu", "Science"), tr("hotkey_Science", "Select previous target (any)"));
     science_enemy_next_target.setLabel(tr("hotkey_menu", "Science"), tr("hotkey_Science", "Select next hostile target"));
     science_enemy_prev_target.setLabel(tr("hotkey_menu", "Science"), tr("hotkey_Science", "Select previous hostile target"));
+    science_open_radar.setLabel(tr("hotkey_menu", "Science"), tr("hotkey_Science", "Open radar view"));
+    science_open_database.setLabel(tr("hotkey_menu", "Science"), tr("hotkey_Science", "Open database view"));
+    science_open_database_target.setLabel(tr("hotkey_menu", "Science"), tr("hotkey_Science", "Open database entry for target"));
+    science_sidebar_prev.setLabel(tr("hotkey_menu", "Science"), tr("hotkey_Science", "Sidebar previous tab"));
+    science_sidebar_next.setLabel(tr("hotkey_menu", "Science"), tr("hotkey_Science", "Sidebar next tab"));
+    science_sidebar_pager_prev.setLabel(tr("hotkey_menu", "Science"), tr("hotkey_Science", "Sidebar page previous"));
+    science_sidebar_pager_next.setLabel(tr("hotkey_menu", "Science"), tr("hotkey_Science", "Sidebar page next"));
     for (auto n = 0u; n < science_scan_param_increase.size(); n++)
     {
         science_scan_param_increase[n].setLabel(tr("hotkey_menu", "Science"), tr("hotkey_Science", "Scanning parameter {number} increase").format({{"number", string(n + 1)}}));
@@ -552,6 +576,14 @@ void Keys::init()
     relay_alert_level_none.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Alert level: Normal"));
     relay_alert_level_yellow.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Alert level: Yellow"));
     relay_alert_level_red.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Alert level: Red"));
+    relay_open_comms.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Open comms with target"));
+    relay_start_hacking.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Start hacking target"));
+    relay_link_to_science.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Link to Science"));
+    relay_toggle_waypoint.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Toggle waypoint placement"));
+    relay_delete_waypoint.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Delete selected waypoint"));
+    relay_launch_probe.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Toggle probe launch"));
+    relay_center_on_ship.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Center view on ship"));
+    relay_toggle_ships_log.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Toggle ships log"));
     relay_next_target.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Select next target (any)"));
     relay_prev_target.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Select previous target (any)"));
     relay_enemy_next_target.setLabel(tr("hotkey_menu", "Relay"), tr("hotkey_Relay", "Select next hostile target"));
